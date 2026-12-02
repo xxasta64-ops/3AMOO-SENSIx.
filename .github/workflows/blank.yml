@@ -22,6 +22,14 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Extract project zip if uploaded as zip
+        run: |
+          if [ -z "$(find . -name settings.gradle.kts -not -path './.git/*' | head -n 1)" ]; then
+            for z in ./*.zip; do
+              [ -f "$z" ] && echo "Extracting $z" && unzip -q -o "$z" -d ./extracted
+            done
+          fi
+
       - name: Locate project folder
         id: loc
         run: |
